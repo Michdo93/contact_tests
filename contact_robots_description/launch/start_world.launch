@@ -18,4 +18,7 @@
 		<arg name="headless" value="$(arg headless)"/>
 	</include>
 
+	<include file="$(find contact_robots_description)/launch/spawn_cyruskhan.launch"/>
+	<include file="$(find contact_robots_description)/launch/spawn_contact_robot.launch"/>
+
 </launch>
