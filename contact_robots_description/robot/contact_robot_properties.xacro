@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+	<!-- Constants -->
+	<xacro:property name="PI" value="3.1415926535897931"/>
+
+    <xacro:property name="Total_Weight" value="80.0"/>
+
+	<!-- Body properties -->
+	<xacro:property name="Torso_X_Size" value="0.1055"/>
+	<xacro:property name="Torso_Y_Size" value="0.4"/>
+	<xacro:property name="Torso_Z_Size" value="0.244"/>
+    <xacro:property name="Torso_Mass_Percentage" value="0.5415"/>
+	<xacro:property name="TorsoMass" value="${Torso_Mass_Percentage * Total_Weight}"/>
+    <xacro:property name="Torso_X_Offset" value="0.0"/>
+	<xacro:property name="Torso_Y_Offset" value="0.0"/>
+	<xacro:property name="Torso_Z_Offset" value="1.248"/>
+
+	<!-- Arms Properties properties -->
+	<xacro:property name="arm_radius" value="${Torso_X_Size / 4.0}"/>
+	<xacro:property name="upper_arm_length" value="0.302"/>
+    <xacro:property name="lower_arm_length" value="0.269"/>
+    <xacro:property name="UpperArm_Mass_Percentage" value="0.0325"/>
+    <xacro:property name="LowerArm_Mass_Percentage" value="0.0187"/>
+	<xacro:property name="Upper_armMass" value="${UpperArm_Mass_Percentage * Total_Weight}"/>
+    <xacro:property name="Lower_armMass" value="${LowerArm_Mass_Percentage * Total_Weight}"/>
+    <xacro:property name="arm_X_Offset" value="0.0"/>
+	<xacro:property name="arm_Y_Offset" value="${Torso_Y_Size / 2.0}"/>
+	<xacro:property name="arm_Z_Offset" value="${Torso_Z_Size - arm_radius}"/>
+    <xacro:property name="arm_pitch_Offset" value="0.1"/>
+
+	
+	<!-- Fist properties -->
+	<xacro:property name="fist_radius" value="${Torso_X_Size}"/>
+    <xacro:property name="Fist_Mass_Percentage" value="0.0065"/>
+	<xacro:property name="FistMass" value="${Fist_Mass_Percentage * Total_Weight}"/>
+    <xacro:property name="fist_X_Offset" value="0.0"/>
+	<xacro:property name="fist_Y_Offset" value="0.0"/>
+	<xacro:property name="fist_Z_Offset" value="${upper_arm_length + fist_radius}"/>
+
+</robot>

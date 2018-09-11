@@ -1,0 +1,55 @@
+<?xml version="1.0" ?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:macro name="body">
+
+    <link name="world"/>
+    
+    <link name='torso'>
+      <inertial>
+        <origin xyz="0 0 ${Torso_Z_Size/2.0}"
+          rpy="0 0 0" />
+        <mass value="${TorsoMass}"/>
+        <box_inertia
+          m="${TorsoMass}"
+          x="${Torso_X_Size}"
+          y="${Torso_Y_Size}"
+          z="${Torso_Z_Size}"/>
+      </inertial>
+
+
+      <collision>
+        <origin xyz="0 0 ${Torso_Z_Size/2.0}"
+                rpy="0 0 0" />
+        <geometry>
+          <box size="${Torso_X_Size} ${Torso_Y_Size} ${Torso_Z_Size}"/>
+        </geometry>
+      </collision>
+
+      <visual>
+        <origin xyz="0 0 ${Torso_Z_Size/2.0}"
+        		rpy="0 0 0" />
+        <geometry>
+          <box size="${Torso_X_Size} ${Torso_Y_Size} ${Torso_Z_Size}"/>
+        </geometry>
+        <material name="red"/>
+      </visual>
+    </link>
+    
+    <gazebo reference="torso">
+      <mu1>0.01</mu1>
+      <mu2>0.01</mu2>
+      <kp>100000.0</kp>
+      <kd>1000000.0</kd>
+      <material>Gazebo/Red</material>
+    </gazebo>
+    
+    <joint name="torso_joint" type="fixed">
+      <origin rpy="0 0 0" xyz="${Torso_X_Offset} ${Torso_Y_Offset} ${Torso_Z_Offset}" />
+      <parent link="world" />
+      <child link="torso" />
+    </joint>
+    
+  </xacro:macro>
+
+</robot>

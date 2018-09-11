@@ -1,0 +1,137 @@
+<?xml version="1.0" ?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:macro name="arm" params="lr tY">
+
+    
+    <link name="${lr}_upper_arm">
+      <collision>
+        <origin xyz="0 0 ${upper_arm_length/2.0}"
+        		rpy="0 0 0" />
+        <geometry>
+            <cylinder radius="${arm_radius}" length="${upper_arm_length}"/>
+        </geometry>
+      </collision>
+
+      <visual>
+        <origin xyz="0 0 ${upper_arm_length/2.0}"
+        		rpy="0 0 0" />
+        <geometry>
+          <cylinder radius="${arm_radius}" length="${upper_arm_length}"/>
+        </geometry>
+        <material name="green"/>
+      </visual>
+
+      <inertial>
+        <origin xyz="0 0 ${upper_arm_length/2.0}"
+        		rpy="0 0 0" />
+        <mass value="${Upper_armMass}"/>
+        <cylinder_inertia
+          m="${Upper_armMass}"
+          r="${arm_radius}"
+          h="${upper_arm_length}"/>
+      </inertial>
+    </link>
+
+    <gazebo reference="${lr}_upper_arm">
+      <mu1>1.0</mu1>
+      <mu2>1.0</mu2>
+      <kp>10000000.0</kp>
+      <kd>10000000.0</kd>
+      <minDepth>0.001</minDepth>
+      <maxVel>1.0</maxVel>
+      <material>Gazebo/Green</material>
+    </gazebo>
+
+
+    <joint name="${lr}_upper_arm_hinge" type="continuous">
+      <parent link="torso"/>
+      <child link="${lr}_upper_arm"/>
+      <origin 
+        xyz = "${arm_X_Offset} ${-tY*(arm_Y_Offset)} ${arm_Y_Offset}"
+        rpy = "0 ${arm_pitch_Offset} 0" />
+      <axis xyz="0 1 0" 
+      		  rpy="0 0 0" />
+      <dynamics damping="0.0" friction="0.1"/>
+      <limit effort="1000.0" velocity="0.5"/>
+      <joint_properties damping="0.0" friction="0.0"/>
+    </joint>
+
+    <!--
+    <transmission name="${lr}_arm_trans">
+      <type>transmission_interface/SimpleTransmission</type>
+      <joint name="${lr}_upper_arm_hinge">
+        <hardwareInterface>EffortJointInterface</hardwareInterface>
+      </joint>
+      <actuator name="${lr}ArmMotor">
+        <hardwareInterface>EffortJointInterface</hardwareInterface>
+        <mechanicalReduction>1</mechanicalReduction>
+      </actuator>
+    </transmission>
+    -->
+
+    <!-- Fist -->
+    <link name="${lr}_arm_fist">
+      <collision name="${lr}_bump_sensor_collision">
+        <origin xyz="0 0 0" 
+        		rpy="0 0 0" />
+        <geometry>
+            <sphere radius="${fist_radius}"/>
+        </geometry>
+      </collision>
+
+      <visual>
+        <origin xyz="0 0 0" 
+        		rpy="0 0 0" />
+        <geometry>
+          <sphere radius="${fist_radius}"/>
+        </geometry>
+        <material name="green"/>
+      </visual>
+
+      <inertial>
+        <origin xyz="0 0 0" 
+        		rpy="0 0 0" />
+        <mass value="${FistMass}"/>
+        <sphere_inertia
+          m="${FistMass}"
+          r="${fist_radius}"/>
+      </inertial>
+    </link>
+
+    <gazebo reference="${lr}_arm_fist">
+      <mu1 value="0.001"/>
+      <mu2 value="0.001"/>
+      <kp  value="10000000.0" />
+      <kd>10000000.0</kd>
+      <minDepth>0.001</minDepth>
+      <maxVel>1.0</maxVel>
+      <material>Gazebo/Blue</material>
+    </gazebo>
+
+
+    <joint name="${lr}_arm_fist_hinge" type="fixed">
+      <parent link="${lr}_upper_arm"/>
+      <child link="${lr}_arm_fist"/>
+      <origin 
+        xyz = "${fist_X_Offset} ${fist_Y_Offset} ${fist_Z_Offset}"
+        rpy = "0 0 0" />
+    </joint>
+
+    <!-- Contact Sensor -->
+    <gazebo reference="${lr}_arm_fist">
+        <sensor name="lowerleg_contactsensor_sensor" type="contact">
+          <always_on>true</always_on>
+          <contact>
+            <collision>${lr}_upper_arm_fixed_joint_lump__${lr}_bump_sensor_collision_collision_1</collision>
+          </contact>
+          <plugin name="${lr}_arm_fist_plugin" filename="libgazebo_ros_bumper.so">
+            <bumperTopicName>${lr}_arm_fist_contact</bumperTopicName>
+            <frameName>${lr}_arm_fist</frameName>
+          </plugin>
+        </sensor>
+    </gazebo>
+
+  </xacro:macro>
+
+</robot>

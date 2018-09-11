@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<robot name="contact_robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <!-- Inertia matrices -->
+	<xacro:include filename="$(find contact_robots_description)/robot/macros.xacro" />
+	<!-- Robot constants and properties -->
+	<xacro:include filename="$(find contact_robots_description)/robot/contact_robot_properties.xacro" />
+	<!-- Import Rviz colors -->
+	<xacro:include filename="$(find contact_robots_description)/robot/materials.xacro" />
+	<!-- Body -->
+	<xacro:include filename="$(find contact_robots_description)/robot/body.xacro" />
+	<!-- Arms -->
+	<xacro:include filename="$(find contact_robots_description)/robot/arms.xacro" />
+
+	<body/>
+
+	<arm lr="left" tY="-1"/>
+	<arm lr="right" tY="1"/>
+
+</robot>
