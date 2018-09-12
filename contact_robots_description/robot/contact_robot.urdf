@@ -156,9 +156,8 @@
   <gazebo reference="left_arm_fist">
     <sensor name="lowerleg_contactsensor_sensor" type="contact">
       <always_on>true</always_on>
-      <update_rate>30</update_rate>
       <contact>
-        <collision>left_upper_arm_fixed_joint_lump__right_bump_sensor_collision_collision_1</collision>
+        <collision>left_upper_arm_fixed_joint_lump__left_bump_sensor_collision_collision_1</collision>
       </contact>
       <plugin filename="libgazebo_ros_bumper.so" name="left_arm_fist_plugin">
         <bumperTopicName>left_arm_fist_contact</bumperTopicName>
@@ -255,7 +254,6 @@
   <gazebo reference="right_arm_fist">
     <sensor name="lowerleg_contactsensor_sensor" type="contact">
       <always_on>true</always_on>
-      <update_rate>30</update_rate>
       <contact>
         <collision>right_upper_arm_fixed_joint_lump__right_bump_sensor_collision_collision_1</collision>
       </contact>
